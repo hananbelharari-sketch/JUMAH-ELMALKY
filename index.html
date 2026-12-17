@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0756a5">
+<title>JUMAH.ELMALKY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#172337;font-family:Tahoma,Arial}
+header{background:linear-gradient(135deg,#063c78,#0784d8);color:white;padding:25px 18px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 8px}
+header p{margin:0;font-size:14px}
+main{max-width:650px;margin:auto;padding:18px 18px 100px}
+.page{display:none}
+.page.active{display:block}
+.card{background:white;padding:17px;border-radius:14px;margin:12px 0;box-shadow:0 3px 12px #0000000a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.number{font-size:27px;color:#0872c5;font-weight:bold}
+small{color:#778397}
+button{border:0;border-radius:10px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit}
+.primary{background:#0865b5;color:white;width:100%}
+.secondary{background:#e8f2fc;color:#0756a5}
+.danger{background:#ffe6e6;color:#c62828}
+label{display:block;margin:13px 0 7px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:9px;font-size:15px;font-family:inherit;background:white}
+textarea{min-height:75px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;box-shadow:0 -3px 15px #0002;padding:8px 0;z-index:5}
+nav button{background:none;color:#68758a;font-size:12px;padding:8px 4px}
+nav button.active{color:#0865b5;font-weight:bold}
+.appointment p{font-size:14px;color:#5b687b;margin:8px 0}
+.tag{background:#e5f2ff;color:#0756a5;padding:5px 9px;border-radius:15px;font-size:12px}
+.empty{text-align:center;color:#8893a3;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>JUMAH.ELMALKY</h2>
+<p>إدارة العملاء ومواعيد كاميرات المراقبة والإنترنت</p>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<h3>لوحة التحكم</h3>
+<div class="stats">
+<div class="card"><div class="number" id="total">0</div><small>إجمالي المواعيد</small></div>
+<div class="card"><div class="number" id="pending">0</div><small>قيد الانتظار</small></div>
+<div class="card"><div class="number" id="done">0</div><small>مكتملة</small></div>
+<div class="card"><div class="number" id="clients">0</div><small>عدد العملاء</small></div>
+</div>
+<div class="card">
+<h3>مرحباً بك 👋</h3>
+<p>نظم أعمالك ومواعيد زبائنك بسهولة.</p>
+<button class="primary" onclick="showPage('add')">+ إضافة موعد جديد</button>
+</div>
+<h3>أحدث المواعيد</h3>
+<div id="latest"></div>
+</section>
+
+<section id="add" class="page">
+<div class="card">
+<h3>إضافة موعد جديد</h3>
+<form id="appointmentForm">
+<label>اسم العميل *</label>
+<input id="name" required placeholder="اسم العميل">
+<label>رقم الهاتف *</label>
+<input id="phone" required type="tel" placeholder="رقم الهاتف">
+<label>نوع الخدمة *</label>
+<select id="service" required>
+<option value="">اختر الخدمة</option>
+<option>تركيب كاميرات مراقبة</option>
+<option>صيانة كاميرات</option>
+<option>تركيب شبكة إنترنت</option>
+<option>صيانة إنترنت</option>
+<option>برمجة DVR / NVR</option>
+<option>خدمة أخرى</option>
+</select>
+<label>تاريخ الموعد *</label>
+<input id="date" type="date" required>
+<label>وقت الموعد *</label>
+<input id="time" type="time" required>
+<label>عنوان العميل</label>
+<input id="address" placeholder="المدينة والمنطقة">
+<label>ملاحظات</label>
+<textarea id="notes" placeholder="تفاصيل إضافية"></textarea>
+<button class="primary" type="submit">حفظ الموعد</button>
+</form>
+</div>
+</section>
+
+<section id="appointments" class="page">
+<h3>جميع المواعيد</h3>
+<div id="allAppointments"></div>
+</section>
+
+<section id="customers" class="page">
+<h3>قائمة العملاء</h3>
+<div id="customerList"></div>
+</section>
+
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠<br>الرئيسية</button>
+<button onclick="showPage('add',this)">➕<br>إضافة</button>
+<button onclick="showPage('appointments',this)">📅<br>المواعيد</button>
+<button onclick="showPage('customers',this)">👥<br>العملاء</button>
+</nav>
+
+<script>
+let appointments=JSON.parse(localStorage.getItem("jumah_appointments")||"[]");
+
+function saveData(){
+localStorage.setItem("jumah_appointments",JSON.stringify(appointments));
+}
+
+function showPage(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+else document.querySelectorAll("nav button")[["home","add","appointments","customers"].indexOf(id)].classList.add("active");
+render();
+}
+
+document.getElementById("appointmentForm").addEventListener("submit",function(e){
+e.preventDefault();
+let item={
+id:Date.now(),
+name:document.getElementById("name").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+service:document.getElementById("service").value,
+date:document.getElementById("date").value,
+time:document.getElementById("time").value,
+address:document.getElementById("address").value.trim(),
+notes:document.getElementById("notes").value.trim(),
+status:"قيد الانتظار"
+};
+appointments.push(item);
+saveData();
+this.reset();
+alert("تم حفظ الموعد بنجاح");
+showPage("appointments");
+});
+
+function escapeHTML(value){
+return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function appointmentCard(a){
+return `<div class="card appointment">
+<h4>${escapeHTML(a.name)}</h4>
+<p>📞 ${escapeHTML(a.phone)}</p>
+<p>🔧 ${escapeHTML(a.service)}</p>
+<p>📅 ${escapeHTML(a.date)} - ${escapeHTML(a.time)}</p>
+<p>📍 ${escapeHTML(a.address)}</p>
+<p>📝 ${escapeHTML(a.notes)}</p>
+<p><span class="tag">${escapeHTML(a.status)}</span></p>
+<button class="secondary" onclick="completeAppointment(${a.id})">إكمال الموعد</button>
+<button class="danger" onclick="deleteAppointment(${a.id})">حذف</button>
+</div>`;
+}
+
+function completeAppointment(id){
+let a=appointments.find(x=>x.id===id);
+if(a){a.status="مكتمل";saveData();render();}
+}
+
+function deleteAppointment(id){
+if(confirm("هل تريد حذف هذا الموعد؟")){
+appointments=appointments.filter(a=>a.id!==id);
+saveData();
+render();
+}
+}
+
+function render(){
+let done=appointments.filter(a=>a.status==="مكتمل").length;
+document.getElementById("total").textContent=appointments.length;
+document.getElementById("pending").textContent=appointments.length-done;
+document.getElementById("done").textContent=done;
+document.getElementById("clients").textContent=new Set(appointments.map(a=>a.phone)).size;
+
+let sorted=[...appointments].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+document.getElementById("latest").innerHTML=sorted.slice(-3).reverse().map(appointmentCard).join("")||'<div class="empty">لا توجد مواعيد حتى الآن</div>';
+document.getElementById("allAppointments").innerHTML=sorted.map(appointmentCard).join("")||'<div class="empty">لا توجد مواعيد مسجلة</div>';
+
+let customers={};
+appointments.forEach(a=>customers[a.phone]=a);
+document.getElementById("customerList").innerHTML=Object.values(customers).map(a=>`
+<div class="card">
+<h4>${escapeHTML(a.name)}</h4>
+<p>📞 ${escapeHTML(a.phone)}</p>
+<p>آخر خدمة: ${escapeHTML(a.service)}</p>
+</div>`).join("")||'<div class="empty">لا يوجد عملاء حتى الآن</div>';
+}
+
+render();
+</script>
+</body>
+</html>
