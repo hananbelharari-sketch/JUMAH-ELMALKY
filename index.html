@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0756a5">
+  <link rel="manifest" href="./manifest.json">
 <title>JUMAH.ELMALKY</title>
 <style>
 *{box-sizing:border-box}
@@ -34,8 +35,15 @@ nav button.active{color:#0865b5;font-weight:bold}
 .empty{text-align:center;color:#8893a3;padding:25px}
 </style>
 </head>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error(error));
+  });
+}
+  </script>
 <body>
-
 <header>
 <h2>JUMAH.ELMALKY</h2>
 <p>إدارة العملاء ومواعيد كاميرات المراقبة والإنترنت</p>
