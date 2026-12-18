@@ -432,6 +432,15 @@ let filtered=bookings.filter(b=>
  (b.phone||"").toLowerCase().includes(query)
 );
 document.getElementById("total").textContent=bookings.length;
+let totalDebt = bookings.reduce((sum,b)=>{
+  return sum + getRemaining(b);
+},0);
+
+let debtElement = document.getElementById("totalDebt");
+
+if(debtElement){
+  debtElement.textContent = totalDebt + " د.ل";
+}
 let list=document.getElementById("list");
 if(!filtered.length){
 list.textContent=query?"لا توجد نتائج مطابقة.":"لا توجد مواعيد حالياً.";
