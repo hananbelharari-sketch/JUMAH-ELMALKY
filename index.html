@@ -94,8 +94,22 @@ button:hover{
   filter:brightness(1.13);
 }
 
+
+nav{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+nav::-webkit-scrollbar{
+  display:none;
+}
+
 nav button{
-  flex:1;
+  flex:1 0 auto;
+  min-width:105px;
+  white-space:nowrap;
   transform:translateY(0);
   box-shadow:
     0 5px 0 #003366,
@@ -103,6 +117,12 @@ nav button{
     inset 0 2px 4px #ffffff55;
   transition:all .2s ease;
 }
+
+nav button:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #003366,0 3px 6px #0756a544;
+}
+
 
 nav button:active{
   transform:translateY(4px);
