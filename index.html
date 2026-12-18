@@ -108,6 +108,7 @@ alert("تم حفظ طلب الحجز بنجاح");
 function save(){
 localStorage.setItem(KEY,JSON.stringify(bookings));
 render();
+renderStats();
 }
 function renderStats(){
 document.getElementById("statsTotal").textContent=bookings.length;
