@@ -124,32 +124,39 @@ main{
   margin:auto;
 }
 
+.
 .card{
   background:linear-gradient(
     145deg,
-    rgba(255,255,255,.88),
-    rgba(220,236,255,.78)
+    #ffffff,
+    #e8f4ff,
+    #d4e9ff
   );
-  border:1px solid rgba(255,255,255,.85);
-  border-radius:24px;
-  padding:20px;
-  margin-bottom:20px;
+
+  border:1px solid #ffffff;
+  border-radius:25px;
+  padding:22px;
+  margin-bottom:22px;
+
   box-shadow:
-    0 15px 30px rgba(7,86,165,.18),
-    0 5px 10px rgba(7,86,165,.10),
-    inset 0 2px 5px rgba(255,255,255,.95),
-    inset 0 -3px 8px rgba(100,160,220,.15);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  transform:translateY(-2px);
+    0 12px 25px rgba(0,65,143,.18),
+    0 5px 10px rgba(0,65,143,.10),
+    inset 0 3px 7px #ffffff,
+    inset 0 -3px 8px #9bcaff55;
+
+  transform:perspective(900px) translateY(-2px);
+  transform-style:preserve-3d;
+
   transition:all .3s ease;
 }
 
 .card:hover{
-  transform:translateY(-5px);
+  transform:perspective(900px) translateY(-6px);
+
   box-shadow:
-    0 20px 35px rgba(7,86,165,.24),
-    inset 0 2px 5px #ffffff;
+    0 18px 32px rgba(0,65,143,.25),
+    0 8px 15px #0756a533,
+    inset 0 3px 8px #ffffff;
 }
 
 
