@@ -128,7 +128,30 @@ info.append(customerName,debtLabel);
 item.appendChild(info);
 let details=document.createElement("p");
 details.className="small";
-details.textContent=b.phone+" | "+b.date+" | "+b.time+" | "+b.status;
+details.textContent=b.phone+" | "+b.date+" | "+b.time;
+
+let statusLabel=document.createElement("span");
+statusLabel.style.display="inline-block";
+statusLabel.style.marginTop="8px";
+statusLabel.style.padding="6px 10px";
+statusLabel.style.borderRadius="8px";
+statusLabel.style.fontWeight="bold";
+
+if(b.status==="تم الحجز"){
+statusLabel.textContent="🟢 تم الحجز";
+statusLabel.style.background="#eaf8ef";
+statusLabel.style.color="#16703a";
+}else if(b.status==="لم يتم الحجز"){
+statusLabel.textContent="🔴 لم يتم الحجز";
+statusLabel.style.background="#fff0f0";
+statusLabel.style.color="#b42318";
+}else{
+statusLabel.textContent="🟡 بانتظار التأكيد";
+statusLabel.style.background="#fff7df";
+statusLabel.style.color="#946200";
+}
+
+item.appendChild(statusLabel);
 item.appendChild(details);
 let money=document.createElement("p");
 money.textContent="السعر: "+b.price+" د.ل | المدفوع: "+b.paid+" د.ل";
