@@ -110,7 +110,15 @@ localStorage.setItem(KEY,JSON.stringify(bookings));
 render();
 }
 function render(){
-let query=(document.getElementById("searchBox")?.value||"").trim().toLowerCase();
+let
+function renderStats(){
+document.getElementById("statsTotal").textContent=bookings.length;
+document.getElementById("statsConfirmed").textContent=bookings.filter(b=>b.status==="تم الحجز").length;
+document.getElementById("statsPending").textContent=bookings.filter(b=>b.status==="بانتظار التأكيد").length;
+document.getElementById("statsRejected").textContent=bookings.filter(b=>b.status==="لم يتم الحجز").length;
+let debt=bookings.reduce((sum,b)=>sum+Math.max(0,Number(b.price||0)-Number(b.paid||0)),0);
+document.getElementById("statsDebt").textContent=debt;
+} query=(document.getElementById("searchBox")?.value||"").trim().toLowerCase();
 
 let filtered=bookings.filter(b=>
  (b.name||"").toLowerCase().includes(query) ||
