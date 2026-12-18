@@ -78,14 +78,39 @@ input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #c
 <div id="list">لا توجد مواعيد حالياً.</div>
 </div>
 </section>
-<section id="stats" class="hidden">
+<<section id="stats" class="hidden">
 <div class="card">
-<h3>📊 إحصائيات التطبيق</h3>
-<p>إجمالي المواعيد: <b id="statsTotal">0</b></p>
-<p>الحجوزات المؤكدة: <b id="statsConfirmed">0</b></p>
-<p>بانتظار التأكيد: <b id="statsPending">0</b></p>
-<p>لم يتم الحجز: <b id="statsRejected">0</b></p>
-<p>إجمالي الديون: <b id="statsDebt">0</b> د.ل</p>
+<h3>📊 لوحة الإحصائيات</h3>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+<div style="background:#eaf3ff;padding:18px;border-radius:12px;text-align:center">
+<p>📅 إجمالي المواعيد</p>
+<h2 id="statsTotal">0</h2>
+</div>
+
+<div style="background:#eaf8ef;padding:18px;border-radius:12px;text-align:center">
+<p>✅ الحجوزات المؤكدة</p>
+<h2 id="statsConfirmed">0</h2>
+</div>
+
+<div style="background:#fff7df;padding:18px;border-radius:12px;text-align:center">
+<p>⏳ بانتظار التأكيد</p>
+<h2 id="statsPending">0</h2>
+</div>
+
+<div style="background:#fff0f0;padding:18px;border-radius:12px;text-align:center">
+<p>❌ لم يتم الحجز</p>
+<h2 id="statsRejected">0</h2>
+</div>
+
+</div>
+
+<div style="background:#0756a5;color:white;padding:20px;border-radius:12px;text-align:center;margin-top:15px">
+<p>💰 إجمالي الديون</p>
+<h2><span id="statsDebt">0</span> د.ل</h2>
+</div>
+
 </div>
 </section>
 </main>
