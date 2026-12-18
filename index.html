@@ -1,792 +1,429 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JUMAH.ELMALKY</title>
-
-<style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:
-radial-gradient(ellipse at 10% 10%,#83c5ff 0%,transparent 38%),
-radial-gradient(ellipse at 90% 85%,#a5d2ff 0%,transparent 40%),
-radial-gradient(circle at 50% 50%,#fff 0%,transparent 65%),
-linear-gradient(145deg,#d5eaff,#b5d8ff,#f5faff);
-background-attachment:fixed;
-color:#19324d;
-font-family:Arial,Tahoma,sans-serif;
-min-height:100vh;
-}
-
-header{
-background:linear-gradient(145deg,#168cff,#0756a5,#002e70);
-color:white;
-padding:32px 20px;
-text-align:center;
-border-radius:0 0 30px 30px;
-box-shadow:0 10px 25px rgba(0,55,120,.35),
-0 4px 0 #00285e,
-inset 0 2px 5px rgba(255,255,255,.35);
-border-bottom:1px solid #8fcaff;
-overflow:hidden;
-}
-
-header h2{
-margin:0;
-text-shadow:0 3px 7px rgba(0,0,0,.3);
-letter-spacing:1px;
-}
-
-.app-logo{
-width:75px;
-height:75px;
-margin:0 auto 15px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:38px;
-border-radius:22px;
-background:linear-gradient(145deg,#fff,#b8dcff);
-box-shadow:0 8px 0 #003b82,
-0 12px 20px #001f5555,
-inset 0 3px 7px white;
-}
-
-.header-line{
-width:85px;
-height:4px;
-margin:15px auto;
-border-radius:10px;
-background:linear-gradient(90deg,#8fcaff,#fff,#8fcaff);
-}
-
-header small{
-color:#dceeff;
-font-size:13px;
-}
-
-nav{
-display:flex;
-gap:10px;
-padding:15px;
-margin:12px;
-overflow-x:auto;
-scrollbar-width:none;
-background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(190,220,255,.8));
-border:1px solid white;
-border-radius:22px;
-box-shadow:0 12px 25px rgba(7,86,165,.2),
-inset 0 2px 6px white;
-backdrop-filter:blur(14px);
-}
-
-nav::-webkit-scrollbar{display:none}
-
-button{
-border:1px solid #55adff;
-border-radius:15px;
-padding:13px 16px;
-background:linear-gradient(145deg,#35a2ff,#00418f);
-color:white;
-font-weight:bold;
-cursor:pointer;
-box-shadow:0 5px 0 #002d68,
-0 9px 16px rgba(0,65,143,.3),
-inset 0 2px 5px #ffffff66;
-transition:all .2s ease;
-}
-
-button:hover{filter:brightness(1.15)}
-
-button:active{
-transform:translateY(4px) scale(.97);
-box-shadow:0 1px 0 #002d68;
-}
-
-nav button{
-flex:1 0 auto;
-min-width:105px;
-white-space:nowrap;
-}
-
-main{
-padding:12px;
-max-width:700px;
-margin:auto;
-}
-
-.card{
-background:linear-gradient(145deg,#fff,#e8f4ff,#d4e9ff);
-border:1px solid white;
-border-radius:25px;
-padding:22px;
-margin-bottom:22px;
-box-shadow:0 12px 25px rgba(0,65,143,.18),
-0 5px 10px rgba(0,65,143,.10),
-inset 0 3px 7px white,
-inset 0 -3px 8px #9bcaff55;
-transform:perspective(900px) translateY(-2px);
-transform-style:preserve-3d;
-transition:all .3s ease;
-}
-
-.card:hover{
-transform:perspective(900px) translateY(-6px);
-box-shadow:0 18px 32px rgba(0,65,143,.25),
-0 8px 15px #0756a533,
-inset 0 3px 8px white;
-}
-
-h3{
-color:#064b91;
-font-size:19px;
-font-weight:bold;
-margin-top:5px;
-}
-
-label{
-display:block;
-margin-top:12px;
-font-size:14px;
-font-weight:bold;
-}
-
-input,select,textarea{
-width:100%;
-padding:14px;
-margin-top:6px;
-border:1px solid #c7dcf3;
-border-radius:12px;
-font-size:15px;
-background:#fafdff;
-color:#19324d;
-outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
-border-color:#0878df;
-box-shadow:0 0 0 3px #0878df22;
-}
-
-.submit{
-width:100%;
-margin-top:18px;
-}
-
-.item{
-background:linear-gradient(145deg,#fff,#e5f2ff);
-border:1px solid #cfe3f8;
-padding:16px;
-border-radius:16px;
-margin-top:12px;
-box-shadow:0 7px 15px #0756a533,
-inset 0 2px 4px white;
-transition:transform .2s ease;
-}
-
-.item:active{transform:scale(.98)}
-
-.customer-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-font-weight:bold;
-}
-
-.debt{
-display:inline-block;
-background:#fff0f0;
-color:#b42318;
-border-radius:8px;
-padding:6px 9px;
-font-size:13px;
-}
-
-.no-debt{
-display:inline-block;
-background:#eaf8ef;
-color:#16703a;
-border-radius:8px;
-padding:6px 9px;
-font-size:13px;
-}
-
-.small{
-font-size:13px;
-color:#60758a;
-}
-
-.hidden{display:none}
-
-main section:not(.hidden){
-animation:pageEnter .45s ease both;
-}
-
-@keyframes pageEnter{
-from{opacity:0;transform:translateY(18px) scale(.98)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-.actions{
-display:flex;
-gap:6px;
-margin-top:10px;
-flex-wrap:wrap;
-}
-
-.actions button{
-font-size:12px;
-padding:9px;
-}
-
-.stats-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-
-.stat-box{
-padding:18px;
-border-radius:12px;
-text-align:center;
-}
-
-.stat-box h2{margin-bottom:5px}
-
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="app-logo">📡</div>
-<h2>JUMAH.ELMALKY</h2>
-<p>خدمات كاميرات المراقبة والإنترنت</p>
-<div class="header-line"></div>
-<small>نحو خدمة أسرع وإدارة أفضل</small>
-</header>
-
-<nav>
-<button onclick="page('customer')">حجز زبون</button>
-<button onclick="page('admin')">لوحة الفني</button>
-<button onclick="page('stats')">📊 الإحصائيات</button>
-</nav>
-
-<main>
-
-<!-- صفحة حجز الزبون -->
-<section id="customer">
-
-<div class="card">
-<h3>حجز موعد جديد</h3>
-
-<form id="booking">
-
-<label>اسم الزبون</label>
-<input name="name" required>
-
-<label>رقم الهاتف</label>
-<input name="phone" type="tel" required>
-
-<label>الخدمة</label>
-<select name="service">
-<option>تركيب كاميرات مراقبة</option>
-<option>صيانة كاميرات</option>
-<option>تركيب شبكة إنترنت</option>
-<option>صيانة إنترنت</option>
-<option>خدمة أخرى</option>
-</select>
-
-<label>تاريخ الموعد</label>
-<input name="date" type="date" required>
-
-<label>الوقت</label>
-<input name="time" type="time" required>
-
-<label>العنوان والملاحظات</label>
-<textarea name="notes"></textarea>
-
-<button class="submit" type="submit">إرسال الحجز</button>
-
-</form>
-</div>
-</section>
-
-<!-- لوحة الفني -->
-<section id="admin" class="hidden">
-
-<div class="card">
-<h3>لوحة تحكم الفني</h3>
-<p>إجمالي الحجوزات: <b id="total">0</b></p>
-<p>إجمالي الديون: <b id="totalDebt">0 د.ل</b></p>
-</div>
-
-<div class="card">
-<h3>المواعيد والزبائن</h3>
-<input id="searchBox" placeholder="🔍 ابحث باسم الزبون أو رقم الهاتف">
-<div id="list">لا توجد مواعيد حالياً.</div>
-</div>
-
-</section>
-
-<!-- الإحصائيات -->
-<section id="stats" class="hidden">
-
-<div class="card">
-
-<h3>📊 لوحة الإحصائيات</h3>
-
-<div class="stats-grid">
-
-<div class="stat-box" style="background:#eaf3ff">
-<p>📅 إجمالي المواعيد</p>
-<h2 id="statsTotal">0</h2>
-</div>
-
-<div class="stat-box" style="background:#eaf8ef">
-<p>✅ الحجوزات المؤكدة</p>
-<h2 id="statsConfirmed">0</h2>
-</div>
-
-<div class="stat-box" style="background:#fff7df">
-<p>⏳ بانتظار التأكيد</p>
-<h2 id="statsPending">0</h2>
-</div>
-
-<div class="stat-box" style="background:#fff0f0">
-<p>❌ لم يتم الحجز</p>
-<h2 id="statsRejected">0</h2>
-</div>
-
-</div>
-
-<div style="background:#0756a5;color:white;padding:20px;border-radius:12px;text-align:center;margin-top:15px">
-<p>💰 إجمالي الديون</p>
-<h2><span id="statsDebt">0</span> د.ل</h2>
-</div>
-
-</div>
-</section>
-
-</main>
-
-<script>
+// ======================================
+// JUMAH.ELMALKY
+// نظام إدارة الحجوزات والمواعيد
+// ======================================
 
 // تحويل الأرقام العربية والفارسية
-function enDigits(value){
-return String(value ?? "").replace(/[٠-٩۰-۹]/g,d=>
-"01234567890123456789"[
-"٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(d)
-]);
+function enDigits(value) {
+  return String(value ?? "").replace(/[٠-٩۰-۹]/g, d => {
+    const digits = "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹";
+    return String(digits.indexOf(d) % 10);
+  });
 }
 
-// مفتاح التخزين
-const KEY="jumah_bookings";
+const KEY = "jumah_bookings";
 
-// تحميل البيانات القديمة
-let bookings=[];
+// تحميل البيانات بأمان
+let bookings = [];
 
-try{
-bookings=JSON.parse(localStorage.getItem(KEY)||"[]");
+try {
+  const stored = JSON.parse(localStorage.getItem(KEY) || "[]");
 
-if(!Array.isArray(bookings)){
-bookings=[];
-}
+  if (Array.isArray(stored)) {
+    bookings = stored
+      .filter(b => b && typeof b === "object")
+      .map(b => {
+        const clean = { ...b };
 
-bookings=bookings.map(b=>{
-Object.keys(b).forEach(k=>{
-if(typeof b[k]==="string"){
-b[k]=enDigits(b[k]);
-}
-});
-return b;
-});
+        Object.keys(clean).forEach(k => {
+          if (typeof clean[k] === "string") {
+            clean[k] = enDigits(clean[k]);
+          }
+        });
 
-}catch(error){
-console.error("خطأ في قراءة البيانات",error);
-bookings=[];
+        clean.id = clean.id || Date.now() + Math.random();
+        clean.price = Number(clean.price) || 0;
+        clean.paid = Number(clean.paid) || 0;
+        clean.status = clean.status || "بانتظار التأكيد";
+
+        return clean;
+      });
+  }
+} catch (error) {
+  console.error("خطأ في تحميل البيانات:", error);
 }
 
 // تحويل الأرقام أثناء الكتابة
-document.addEventListener("input",function(e){
+document.addEventListener("input", function(e) {
+  if (
+    e.target.matches("input, textarea") &&
+    e.target.type !== "checkbox"
+  ) {
+    const oldValue = e.target.value;
+    const newValue = enDigits(oldValue);
 
-if(e.target.matches("input,textarea")){
+    if (oldValue !== newValue) {
+      const start = e.target.selectionStart;
 
-let old=e.target.value;
-let converted=enDigits(old);
+      e.target.value = newValue;
 
-if(old!==converted){
-
-let start=e.target.selectionStart;
-e.target.value=converted;
-
-if(typeof start==="number" &&
-typeof e.target.setSelectionRange==="function"){
-e.target.setSelectionRange(start,start);
-}
-
-}
-}
+      if (
+        typeof start === "number" &&
+        typeof e.target.setSelectionRange === "function"
+      ) {
+        e.target.setSelectionRange(start, start);
+      }
+    }
+  }
 });
 
 // حساب المتبقي
-function getRemaining(b){
+function getRemaining(b) {
+  const price = Number(b.price) || 0;
+  const paid = Number(b.paid) || 0;
 
-let price=Number(b.price)||0;
-let paid=Number(b.paid)||0;
-
-return Math.max(0,price-paid);
-
+  return Math.max(0, price - paid);
 }
 
-// التنقل
-function page(p){
+// التنقل بين الصفحات
+function page(p) {
+  ["customer", "admin", "stats"].forEach(id => {
+    document.getElementById(id).classList.toggle(
+      "hidden",
+      id !== p
+    );
+  });
 
-document.getElementById("customer").classList.toggle("hidden",p!=="customer");
-document.getElementById("admin").classList.toggle("hidden",p!=="admin");
-document.getElementById("stats").classList.toggle("hidden",p!=="stats");
+  render();
+  renderStats();
 
-render();
-renderStats();
-
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 // حفظ البيانات
-function save(){
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(bookings));
 
-try{
+    render();
+    renderStats();
 
-localStorage.setItem(KEY,JSON.stringify(bookings));
+    return true;
 
-render();
-renderStats();
+  } catch (error) {
+    console.error("خطأ في الحفظ:", error);
 
-}catch(error){
+    alert(
+      "تعذر حفظ البيانات. تأكد من وجود مساحة تخزين كافية."
+    );
 
-alert("تعذر حفظ البيانات في الجهاز.");
-console.error(error);
-
+    return false;
+  }
 }
 
-}
+// إضافة حجز جديد
+document.getElementById("booking").addEventListener(
+  "submit",
+  function(e) {
+    e.preventDefault();
 
-// إضافة حجز
-document.getElementById("booking").onsubmit=function(e){
+    const f = new FormData(this);
 
-e.preventDefault();
+    const name = enDigits(f.get("name")).trim();
+    const phone = enDigits(f.get("phone")).trim();
 
-let f=new FormData(this);
+    if (!name || !phone) {
+      alert("أدخل اسم الزبون ورقم الهاتف");
+      return;
+    }
 
-let name=f.get("name").trim();
-let phone=f.get("phone").trim();
+    const booking = {
+      id: Date.now() + Math.random(),
+      name,
+      phone,
+      service: f.get("service"),
+      date: enDigits(f.get("date")),
+      time: enDigits(f.get("time")),
+      notes: enDigits(f.get("notes")),
+      status: "بانتظار التأكيد",
+      price: 0,
+      paid: 0
+    };
 
-if(!name||!phone){
-alert("أدخل اسم الزبون ورقم الهاتف");
-return;
-}
+    bookings.push(booking);
 
-bookings.push({
-
-id:Date.now(),
-name:name,
-phone:phone,
-service:f.get("service"),
-date:f.get("date"),
-time:f.get("time"),
-notes:f.get("notes"),
-status:"بانتظار التأكيد",
-price:0,
-paid:0
-
-});
-
-save();
-
-this.reset();
-
-alert("تم حفظ طلب الحجز بنجاح");
-
-};
+    if (save()) {
+      this.reset();
+      alert("تم حفظ طلب الحجز بنجاح");
+    }
+  }
+);
 
 // تحديث الإحصائيات
-function renderStats(){
+function renderStats() {
+  document.getElementById("statsTotal").textContent =
+    bookings.length;
 
-document.getElementById("statsTotal").textContent=bookings.length;
+  document.getElementById("statsConfirmed").textContent =
+    bookings.filter(
+      b => b.status === "تم الحجز"
+    ).length;
 
-document.getElementById("statsConfirmed").textContent=
-bookings.filter(b=>b.status==="تم الحجز").length;
+  document.getElementById("statsPending").textContent =
+    bookings.filter(
+      b => b.status === "بانتظار التأكيد"
+    ).length;
 
-document.getElementById("statsPending").textContent=
-bookings.filter(b=>b.status==="بانتظار التأكيد").length;
+  document.getElementById("statsRejected").textContent =
+    bookings.filter(
+      b => b.status === "لم يتم الحجز"
+    ).length;
 
-document.getElementById("statsRejected").textContent=
-bookings.filter(b=>b.status==="لم يتم الحجز").length;
+  const debt = bookings.reduce(
+    (sum, b) => sum + getRemaining(b),
+    0
+  );
 
-let debt=bookings.reduce((sum,b)=>{
-return sum+getRemaining(b);
-},0);
+  document.getElementById("statsDebt").textContent = debt;
 
-document.getElementById("statsDebt").textContent=debt;
+  document.getElementById("totalDebt").textContent =
+    debt + " د.ل";
 
-document.getElementById("totalDebt").textContent=debt+" د.ل";
-
+  document.getElementById("total").textContent =
+    bookings.length;
 }
 
 // عرض المواعيد
-function render(){
+function render() {
+  const searchBox = document.getElementById("searchBox");
 
-let query=(document.getElementById("searchBox")?.value||"")
-.trim().toLowerCase();
+  const query = enDigits(searchBox?.value || "")
+    .trim()
+    .toLowerCase();
+
+  const filtered = bookings.filter(b =>
+    String(b.name || "").toLowerCase().includes(query) ||
+    String(b.phone || "").toLowerCase().includes(query)
+  );
 
-let filtered=bookings.filter(b=>
+  document.getElementById("total").textContent =
+    bookings.length;
 
-(b.name||"").toLowerCase().includes(query) ||
-(b.phone||"").toLowerCase().includes(query)
+  const list = document.getElementById("list");
 
-);
-
-document.getElementById("total").textContent=bookings.length;
-
-let list=document.getElementById("list");
-
-if(!filtered.length){
-
-list.textContent=query?
-"لا توجد نتائج مطابقة.":
-"لا توجد مواعيد حالياً.";
-
-return;
-
-}
-
-list.innerHTML="";
-
-filtered.forEach(b=>{
-
-let item=document.createElement("div");
-item.className="item";
-
-// اسم الزبون
-let info=document.createElement("div");
-info.className="customer-head";
-
-let customerName=document.createElement("span");
-customerName.textContent=(b.name||"")+" - "+(b.service||"");
-
-let debt=getRemaining(b);
-
-let debtLabel=document.createElement("span");
-debtLabel.className=debt>0?"debt":"no-debt";
-debtLabel.textContent=debt>0?
-"الدين: "+debt+" د.ل":
-"لا يوجد دين";
-
-info.append(customerName,debtLabel);
-item.appendChild(info);
-
-// تفاصيل الزبون
-let details=document.createElement("p");
-details.className="small";
-details.textContent=
-(b.phone||"")+" | "+(b.date||"")+" | "+(b.time||"");
-
-item.appendChild(details);
-
-// الملاحظات
-if(b.notes){
-
-let notes=document.createElement("p");
-notes.className="small";
-notes.textContent="ملاحظات: "+b.notes;
-item.appendChild(notes);
-
-}
-
-// حالة الحجز
-let statusLabel=document.createElement("span");
-
-statusLabel.style.display="inline-block";
-statusLabel.style.marginTop="8px";
-statusLabel.style.padding="6px 10px";
-statusLabel.style.borderRadius="8px";
-statusLabel.style.fontWeight="bold";
-
-if(b.status==="تم الحجز"){
-
-statusLabel.textContent="🟢 تم الحجز";
-statusLabel.style.background="#eaf8ef";
-statusLabel.style.color="#16703a";
-
-}else if(b.status==="لم يتم الحجز"){
-
-statusLabel.textContent="🔴 لم يتم الحجز";
-statusLabel.style.background="#fff0f0";
-statusLabel.style.color="#b42318";
-
-}else{
-
-statusLabel.textContent="🟡 بانتظار التأكيد";
-statusLabel.style.background="#fff7df";
-statusLabel.style.color="#946200";
-
-}
-
-item.appendChild(statusLabel);
-
-// المبالغ
-let money=document.createElement("p");
-
-money.textContent=
-"السعر: "+(Number(b.price)||0)+" د.ل"+
-" | المدفوع: "+(Number(b.paid)||0)+" د.ل"+
-" | المتبقي: "+debt+" د.ل";
-
-item.appendChild(money);
-
-// أزرار التحكم
-let actions=document.createElement("div");
-actions.className="actions";
-
-// تغيير الحالة
-let status=document.createElement("select");
-
-[
-"بانتظار التأكيد",
-"تم الحجز",
-"لم يتم الحجز"
-].forEach(s=>{
-
-let option=document.createElement("option");
-option.value=s;
-option.textContent=s;
-status.appendChild(option);
-
-});
-
-status.value=b.status||"بانتظار التأكيد";
-
-status.onchange=()=>{
-b.status=status.value;
-save();
-};
-
-// السعر والمدفوع
-let price=document.createElement("button");
-price.textContent="السعر والمدفوع";
-
-price.onclick=()=>{
-
-let p=prompt("السعر بالدينار",b.price||0);
-if(p===null)return;
-
-let paid=prompt("المدفوع بالدينار",b.paid||0);
-if(paid===null)return;
-
-p=enDigits(p).trim();
-paid=enDigits(paid).trim();
-
-if(
-p===""||
-paid===""||
-!Number.isFinite(Number(p))||
-!Number.isFinite(Number(paid))||
-Number(p)<0||
-Number(paid)<0
-){
-
-alert("أدخل أرقاماً صحيحة");
-return;
-
-}
-
-b.price=Number(p);
-b.paid=Number(paid);
-
-save();
-
-};
-
-// تعديل البيانات
-let edit=document.createElement("button");
-edit.textContent="✏️ تعديل بيانات الزبون";
-
-edit.onclick=()=>{
-
-let name=prompt("اسم الزبون",b.name);
-if(name===null)return;
-
-let phone=prompt("رقم الهاتف",b.phone);
-if(phone===null)return;
-
-let service=prompt("الخدمة",b.service);
-if(service===null)return;
-
-let date=prompt("تاريخ الموعد YYYY-MM-DD",b.date);
-if(date===null)return;
-
-let time=prompt("وقت الموعد",b.time);
-if(time===null)return;
-
-let notes=prompt("الملاحظات",b.notes||"");
-if(notes===null)return;
-
-if(!name.trim()||!phone.trim()){
-
-alert("أدخل الاسم ورقم الهاتف");
-return;
-
-}
-
-b.name=name.trim();
-b.phone=phone.trim();
-b.service=service.trim();
-b.date=date;
-b.time=time;
-b.notes=notes;
-
-save();
-
-alert("تم تعديل البيانات بنجاح");
-
-};
-
-// حذف الموعد
-let del=document.createElement("button");
-del.textContent="حذف";
-
-del.onclick=()=>{
-
-if(confirm("هل تريد حذف هذا الموعد؟")){
-
-bookings=bookings.filter(x=>x.id!==b.id);
-save();
-
-}
-
-};
-
-actions.append(status,price,edit,del);
-item.appendChild(actions);
-list.appendChild(item);
-
-});
-
+  if (!filtered.length) {
+    list.textContent = query
+      ? "لا توجد نتائج مطابقة."
+      : "لا توجد مواعيد حالياً.";
+
+    return;
+  }
+
+  list.innerHTML = "";
+
+  filtered.forEach(b => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    // معلومات الزبون
+    const info = document.createElement("div");
+    info.className = "customer-head";
+
+    const customerName = document.createElement("span");
+    customerName.textContent =
+      (b.name || "") + " - " + (b.service || "");
+
+    const debt = getRemaining(b);
+
+    const debtLabel = document.createElement("span");
+    debtLabel.className =
+      debt > 0 ? "debt" : "no-debt";
+
+    debtLabel.textContent =
+      debt > 0
+        ? "الدين: " + debt + " د.ل"
+        : "لا يوجد دين";
+
+    info.append(customerName, debtLabel);
+    item.appendChild(info);
+
+    // تفاصيل الزبون
+    const details = document.createElement("p");
+    details.className = "small";
+
+    details.textContent =
+      (b.phone || "") + " | " +
+      (b.date || "") + " | " +
+      (b.time || "");
+
+    item.appendChild(details);
+
+    // الملاحظات
+    if (b.notes) {
+      const notes = document.createElement("p");
+      notes.className = "small";
+      notes.textContent = "ملاحظات: " + b.notes;
+      item.appendChild(notes);
+    }
+
+    // حالة الحجز
+    const statusLabel = document.createElement("span");
+
+    statusLabel.style.display = "inline-block";
+    statusLabel.style.marginTop = "8px";
+    statusLabel.style.padding = "6px 10px";
+    statusLabel.style.borderRadius = "8px";
+    statusLabel.style.fontWeight = "bold";
+
+    if (b.status === "تم الحجز") {
+      statusLabel.textContent = "🟢 تم الحجز";
+      statusLabel.style.background = "#eaf8ef";
+      statusLabel.style.color = "#16703a";
+
+    } else if (b.status === "لم يتم الحجز") {
+      statusLabel.textContent = "🔴 لم يتم الحجز";
+      statusLabel.style.background = "#fff0f0";
+      statusLabel.style.color = "#b42318";
+
+    } else {
+      statusLabel.textContent = "🟡 بانتظار التأكيد";
+      statusLabel.style.background = "#fff7df";
+      statusLabel.style.color = "#946200";
+    }
+
+    item.appendChild(statusLabel);
+
+    // المبالغ
+    const money = document.createElement("p");
+
+    money.textContent =
+      "السعر: " + (Number(b.price) || 0) + " د.ل" +
+      " | المدفوع: " + (Number(b.paid) || 0) + " د.ل" +
+      " | المتبقي: " + debt + " د.ل";
+
+    item.appendChild(money);
+
+    // أزرار التحكم
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    // تغيير الحالة
+    const status = document.createElement("select");
+
+    [
+      "بانتظار التأكيد",
+      "تم الحجز",
+      "لم يتم الحجز"
+    ].forEach(s => {
+      const option = document.createElement("option");
+      option.value = s;
+      option.textContent = s;
+      status.appendChild(option);
+    });
+
+    status.value = [
+      "بانتظار التأكيد",
+      "تم الحجز",
+      "لم يتم الحجز"
+    ].includes(b.status)
+      ? b.status
+      : "بانتظار التأكيد";
+
+    status.onchange = () => {
+      b.status = status.value;
+      save();
+    };
+
+    // السعر والمدفوع
+    const price = document.createElement("button");
+    price.textContent = "💰 السعر والمدفوع";
+
+    price.onclick = () => {
+      let p = prompt("السعر بالدينار", b.price || 0);
+      if (p === null) return;
+
+      let paid = prompt("المبلغ المدفوع بالدينار", b.paid || 0);
+      if (paid === null) return;
+
+      p = enDigits(p).trim();
+      paid = enDigits(paid).trim();
+
+      if (
+        p === "" ||
+        paid === "" ||
+        !Number.isFinite(Number(p)) ||
+        !Number.isFinite(Number(paid)) ||
+        Number(p) < 0 ||
+        Number(paid) < 0
+      ) {
+        alert("أدخل أرقاماً صحيحة");
+        return;
+      }
+
+      b.price = Number(p);
+      b.paid = Number(paid);
+
+      save();
+    };
+
+    // تعديل البيانات
+    const edit = document.createElement("button");
+    edit.textContent = "✏️ تعديل بيانات الزبون";
+
+    edit.onclick = () => {
+      const name = prompt("اسم الزبون", b.name);
+      if (name === null) return;
+
+      const phone = prompt("رقم الهاتف", b.phone);
+      if (phone === null) return;
+
+      const service = prompt("الخدمة", b.service);
+      if (service === null) return;
+
+      const date = prompt("تاريخ الموعد YYYY-MM-DD", b.date);
+      if (date === null) return;
+
+      const time = prompt("وقت الموعد", b.time);
+      if (time === null) return;
+
+      const notes = prompt("الملاحظات", b.notes || "");
+      if (notes === null) return;
+
+      if (!name.trim() || !phone.trim()) {
+        alert("أدخل الاسم ورقم الهاتف");
+        return;
+      }
+
+      b.name = enDigits(name).trim();
+      b.phone = enDigits(phone).trim();
+      b.service = service.trim();
+      b.date = enDigits(date).trim();
+      b.time = enDigits(time).trim();
+      b.notes = enDigits(notes).trim();
+
+      if (save()) {
+        alert("تم تعديل البيانات بنجاح");
+      }
+    };
+
+    // حذف الموعد
+    const del = document.createElement("button");
+    del.textContent = "🗑️ حذف";
+
+    del.onclick = () => {
+      if (confirm("هل تريد حذف هذا الموعد؟")) {
+        bookings = bookings.filter(x => x.id !== b.id);
+        save();
+      }
+    };
+
+    actions.append(status, price, edit, del);
+    item.appendChild(actions);
+
+    list.appendChild(item);
+  });
 }
 
 // البحث
-document.getElementById("searchBox").addEventListener("input",render);
+document.getElementById("searchBox").addEventListener(
+  "input",
+  render
+);
 
 // تشغيل التطبيق
 render();
 renderStats();
-
-</script>
-
-</body>
-</html>
