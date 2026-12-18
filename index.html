@@ -45,7 +45,16 @@ font-weight:bold;
 cursor:pointer;
 box-shadow:0 3px 9px #0756a533;
 }
-nav button{flex:1}
+nav button{
+flex:1;
+transform:translateY(0);
+box-shadow:0 5px 0 #003366,0 8px 14px #0756a544;
+transition:all .2s ease;
+}
+nav button:active{
+transform:translateY(4px);
+box-shadow:0 1px 0 #003366,0 3px 6px #0756a544;
+}
 main{padding:12px;max-width:700px;margin:auto}
 ..card{
 background:linear-gradient(145deg,#ffffff,#eaf4ff);
