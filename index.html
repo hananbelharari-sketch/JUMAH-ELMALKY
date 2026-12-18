@@ -54,8 +54,9 @@ border-radius:16px;
 box-shadow:0 3px 12px #0756a515;
 }
 
+
 button{
-  border:1px solid #2b91ef;
+  border:1px solid #55adff;
   border-radius:14px;
   padding:13px;
   background:linear-gradient(145deg,#168cff,#00418f);
@@ -67,13 +68,20 @@ button{
     0 9px 15px rgba(0,65,143,.3),
     inset 0 2px 4px rgba(255,255,255,.3);
   transition:all .2s ease;
+  position:relative;
+  overflow:hidden;
 }
 
 button:active{
-  transform:translateY(4px);
+  transform:translateY(4px) scale(.98);
   box-shadow:
     0 1px 0 #002d68,
-    0 3px 7px rgba(0,65,143,.3);
+    0 3px 7px rgba(0,65,143,.3),
+    inset 0 2px 8px #ffffff55;
+}
+
+button:hover{
+  filter:brightness(1.13);
 }
 
 nav button{
