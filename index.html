@@ -353,8 +353,26 @@ header small{
 </section>
 </main>
 <script>
+
+function enDigits(value){
+  return String(value ?? "").replace(/[٠-٩۰-۹]/g, d =>
+    "01234567890123456789"[
+      "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(d)
+    ]
+  );
+}
+
 const KEY="jumah_bookings";
-let bookings=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+let bookings=JSON.parse(localStorage.getItem(KEY)||"[]").map(b=>{
+  Object.keys(b).forEach(k=>{
+    if(typeof b[k]==="string"){
+      b[k]=enDigits(b[k]);
+    }
+  });
+  return b;
+});
+
 function page(p){
 document.getElementById("customer").classList.toggle("hidden",p!=="customer");
 document.getElementById("admin").classList.toggle("hidden",p!=="admin");
