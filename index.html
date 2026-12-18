@@ -193,24 +193,6 @@ bookings=bookings.filter(x=>x.id!==b.id);save();
 }
 };
 let edit=document.createElement("button");
-edit.textContent="تعديل بيانات الزبون";
-edit.onclick=()=>{
-let name=prompt("اسم الزبون",b.name);
-if(name===null)return;
-let phone=prompt("رقم الهاتف",b.phone);
-if(phone===null)return;
-let date=prompt("تاريخ الموعد YYYY-MM-DD",b.date);
-if(date===null)return;
-let time=prompt("وقت الموعد",b.time);
-if(time===null)return;
-b.name=name;
-b.phone=phone;
-b.date=date;
-b.time=time;
-save();
-alert("تم تعديل بيانات الزبون بنجاح");
-};
-let edit=document.createElement("button");
 edit.textContent="✏️ تعديل بيانات الزبون";
 edit.onclick=()=>{
 let name=prompt("اسم الزبون",b.name);
