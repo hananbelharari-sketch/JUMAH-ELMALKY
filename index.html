@@ -91,12 +91,18 @@ box-shadow:0 0 0 3px #0878df22;
 }
 .submit{width:100%;margin-top:18px}
 .item{
-background:#ffffff;
-border:1px solid #dce8f5;
+background:linear-gradient(145deg,#ffffff,#e5f2ff);
+border:1px solid #cfe3f8;
 padding:16px;
 border-radius:16px;
 margin-top:12px;
-box-shadow:0 3px 12px #0756a510;
+box-shadow:
+0 7px 15px #0756a533,
+inset 0 2px 4px #ffffff;
+transition:transform .2s ease;
+}
+.item:active{
+transform:scale(.98);
 }
   .customer-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:bold}
 .debt{display:inline-block;background:#fff0f0;color:#b42318;border-radius:8px;padding:6px 9px;font-size:13px}
