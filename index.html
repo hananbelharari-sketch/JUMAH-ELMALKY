@@ -158,11 +158,22 @@ money.textContent="السعر: "+b.price+" د.ل | المدفوع: "+b.paid+" د
 item.appendChild(money);
 let actions=document.createElement("div");
 actions.className="actions";
-let status=document.createElement("button");
-status.textContent="تغيير الحالة";
-status.onclick=()=>{
-let s=prompt("اكتب حالة الموعد",b.status);
-if(s){b.status=s;save();}
+let status=document.createElement("select");
+status.style.padding="9px";
+status.style.borderRadius="8px";
+status.style.border="1px solid #ccd8e6";
+
+["بانتظار التأكيد","تم الحجز","لم يتم الحجز"].forEach(s=>{
+let option=document.createElement("option");
+option.value=s;
+option.textContent=s;
+status.appendChild(option);
+});
+
+status.value=b.status;
+status.onchange=()=>{
+b.status=status.value;
+save();
 };
 let price=document.createElement("button");
 price.textContent="السعر والمدفوع";
