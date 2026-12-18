@@ -95,7 +95,9 @@ let bookings=JSON.parse(localStorage.getItem(KEY)||"[]");
 function page(p){
 document.getElementById("customer").classList.toggle("hidden",p!=="customer");
 document.getElementById("admin").classList.toggle("hidden",p!=="admin");
+document.getElementById("stats").classList.toggle("hidden",p!=="stats");
 render();
+if(p==="stats")renderStats();
 }
 document.getElementById("booking").onsubmit=function(e){
 e.preventDefault();
