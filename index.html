@@ -45,81 +45,76 @@ header h2{
 }
 
 
+
 nav{
   display:flex;
-  gap:8px;
+  gap:10px;
   padding:15px;
-  background:linear-gradient(
-    145deg,
-    rgba(255,255,255,.9),
-    rgba(205,229,255,.75)
-  );
   margin:12px;
-  border:1px solid #ffffff;
-  border-radius:20px;
-  box-shadow:
-    0 10px 22px rgba(7,86,165,.16),
-    inset 0 2px 5px #ffffff;
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-}
-
-
-button{
-  border:1px solid #55adff;
-  border-radius:14px;
-  padding:13px;
-  background:linear-gradient(145deg,#168cff,#00418f);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:
-    0 5px 0 #002d68,
-    0 9px 15px rgba(0,65,143,.3),
-    inset 0 2px 4px rgba(255,255,255,.3);
-  transition:all .2s ease;
-  position:relative;
-  overflow:hidden;
-}
-
-button:active{
-  transform:translateY(4px) scale(.98);
-  box-shadow:
-    0 1px 0 #002d68,
-    0 3px 7px rgba(0,65,143,.3),
-    inset 0 2px 8px #ffffff55;
-}
-
-button:hover{
-  filter:brightness(1.13);
-}
-
-nav{
-  display:flex;
-  gap:8px;
   overflow-x:auto;
   scrollbar-width:none;
+
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.95),
+    rgba(190,220,255,.8)
+  );
+
+  border:1px solid #ffffff;
+  border-radius:22px;
+
+  box-shadow:
+    0 12px 25px rgba(7,86,165,.2),
+    inset 0 2px 6px #ffffff;
+
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
 }
 
 nav::-webkit-scrollbar{
   display:none;
 }
 
+button{
+  border:1px solid #55adff;
+  border-radius:15px;
+  padding:13px 16px;
+
+  background:linear-gradient(
+    145deg,
+    #35a2ff,
+    #00418f
+  );
+
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+
+  box-shadow:
+    0 5px 0 #002d68,
+    0 9px 16px rgba(0,65,143,.3),
+    inset 0 2px 5px #ffffff66;
+
+  transition:all .2s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+button:hover{
+  filter:brightness(1.15);
+}
+
+button:active{
+  transform:translateY(4px) scale(.97);
+  box-shadow:
+    0 1px 0 #002d68,
+    0 3px 7px rgba(0,65,143,.3);
+}
+
 nav button{
   flex:1 0 auto;
   min-width:105px;
   white-space:nowrap;
-  transform:translateY(0);
-  box-shadow:
-    0 5px 0 #003366,
-    0 8px 14px #0756a544,
-    inset 0 2px 4px #ffffff55;
-  transition:all .2s ease;
-}
-
-nav button:active{
-  transform:translateY(4px);
-  box-shadow:0 1px 0 #003366,0 3px 6px #0756a544;
 }
 
 
