@@ -114,7 +114,14 @@ bookings.forEach(b=>{
 let item=document.createElement("div");
 item.className="item";
 let info=document.createElement("div");
-info.textContent=b.name+" - "+b.service;
+info.className="customer-head";
+let customerName=document.createElement("span");
+customerName.textContent=b.name+" - "+b.service;
+let debt=Math.max(0,Number(b.price||0)-Number(b.paid||0));
+let debtLabel=document.createElement("span");
+debtLabel.className=debt>0?"debt":"no-debt";
+debtLabel.textContent=debt>0?"الدين: "+debt+" د.ل":"لا يوجد دين";
+info.append(customerName,debtLabel);
 item.appendChild(info);
 let details=document.createElement("p");
 details.className="small";
