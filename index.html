@@ -109,8 +109,6 @@ function save(){
 localStorage.setItem(KEY,JSON.stringify(bookings));
 render();
 }
-function render(){
-let
 function renderStats(){
 document.getElementById("statsTotal").textContent=bookings.length;
 document.getElementById("statsConfirmed").textContent=bookings.filter(b=>b.status==="تم الحجز").length;
