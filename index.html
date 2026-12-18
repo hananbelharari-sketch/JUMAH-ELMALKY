@@ -35,28 +35,49 @@ margin:12px;
 border-radius:16px;
 box-shadow:0 3px 12px #0756a515;
 }
+
 button{
-border:0;
-border-radius:13px;
-padding:13px;
-background:linear-gradient(135deg,#0878df,#003b82);
-color:white;
-font-weight:bold;
-cursor:pointer;
-box-shadow:0 3px 9px #0756a533;
+  border:1px solid #2b91ef;
+  border-radius:14px;
+  padding:13px;
+  background:linear-gradient(145deg,#168cff,#00418f);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:
+    0 5px 0 #002d68,
+    0 9px 15px rgba(0,65,143,.3),
+    inset 0 2px 4px rgba(255,255,255,.3);
+  transition:all .2s ease;
 }
+
+button:active{
+  transform:translateY(4px);
+  box-shadow:
+    0 1px 0 #002d68,
+    0 3px 7px rgba(0,65,143,.3);
+}
+
 nav button{
-flex:1;
-transform:translateY(0);
-box-shadow:0 5px 0 #003366,0 8px 14px #0756a544;
-transition:all .2s ease;
+  flex:1;
+  transform:translateY(0);
+  box-shadow:
+    0 5px 0 #003366,
+    0 8px 14px #0756a544,
+    inset 0 2px 4px #ffffff55;
+  transition:all .2s ease;
 }
+
 nav button:active{
-transform:translateY(4px);
-box-shadow:0 1px 0 #003366,0 3px 6px #0756a544;
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #003366,0 3px 6px #0756a544;
 }
-main{padding:12px;max-width:700px;margin:auto}
-.card{
+
+main{
+  padding:12px;
+  max-width:700px;
+  margin:auto;
+}
 
 .card{
   background:linear-gradient(145deg,#ffffff,#dcecff);
