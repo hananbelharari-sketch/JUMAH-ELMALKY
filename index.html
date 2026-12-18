@@ -78,6 +78,16 @@ input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #c
 <div id="list">لا توجد مواعيد حالياً.</div>
 </div>
 </section>
+<section id="stats" class="hidden">
+<div class="card">
+<h3>📊 إحصائيات التطبيق</h3>
+<p>إجمالي المواعيد: <b id="statsTotal">0</b></p>
+<p>الحجوزات المؤكدة: <b id="statsConfirmed">0</b></p>
+<p>بانتظار التأكيد: <b id="statsPending">0</b></p>
+<p>لم يتم الحجز: <b id="statsRejected">0</b></p>
+<p>إجمالي الديون: <b id="statsDebt">0</b> د.ل</p>
+</div>
+</section>
 </main>
 <script>
 const KEY="jumah_bookings";
