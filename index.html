@@ -479,7 +479,12 @@ statusLabel.style.color="#946200";
 item.appendChild(statusLabel);
 item.appendChild(details);
 let money=document.createElement("p");
-money.textContent="السعر: "+b.price+" د.ل | المدفوع: "+b.paid+" د.ل";
+let remaining = getRemaining(b);
+
+money.textContent =
+"السعر: "+b.price+" د.ل"+
+" | المدفوع: "+b.paid+" د.ل"+
+" | المتبقي: "+remaining+" د.ل";
 item.appendChild(money);
 let actions=document.createElement("div");
 actions.className="actions";
