@@ -73,6 +73,7 @@ input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #c
 </div>
 <div class="card">
 <h3>المواعيد والزبائن</h3>
+<input id="searchBox" placeholder="🔍 ابحث باسم الزبون أو رقم الهاتف">
 <div id="list">لا توجد مواعيد حالياً.</div>
 </div>
 </section>
@@ -109,11 +110,20 @@ localStorage.setItem(KEY,JSON.stringify(bookings));
 render();
 }
 function render(){
+let query=(document.getElementById("searchBox")?.value||"").trim().toLowerCase();
+
+let filtered=bookings.filter(b=>
+ (b.name||"").toLowerCase().includes(query) ||
+ (b.phone||"").toLowerCase().includes(query)
+);
 document.getElementById("total").textContent=bookings.length;
 let list=document.getElementById("list");
-if(!bookings.length){list.textContent="لا توجد مواعيد حالياً.";return;}
+if(!filtered.length){
+list.textContent=query?"لا توجد نتائج مطابقة.":"لا توجد مواعيد حالياً.";
+return;
+}
 list.innerHTML="";
-bookings.forEach(b=>{
+filtered.forEach(b=>{
 let item=document.createElement("div");
 item.className="item";
 let info=document.createElement("div");
@@ -222,6 +232,7 @@ item.appendChild(actions);
 list.appendChild(item);
 });
 }
+document.getElementById("searchBox").addEventListener("input",render);
 render();
 </script>
 </body>
