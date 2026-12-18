@@ -57,15 +57,29 @@ box-shadow:0 1px 0 #003366,0 3px 6px #0756a544;
 }
 main{padding:12px;max-width:700px;margin:auto}
 .card{
-background:linear-gradient(145deg,#ffffff,#eaf4ff);
-border:1px solid #d5e7fa;
-border-radius:20px;
-padding:20px;
-margin-bottom:18px;
-box-shadow:
-0 10px 25px #0756a533,
-inset 0 2px 4px #ffffff;
+
+.card{
+  background:linear-gradient(145deg,#ffffff,#dcecff);
+  border:1px solid #c5def8;
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:
+    0 12px 22px rgba(7,86,165,.18),
+    0 5px 10px rgba(7,86,165,.10),
+    inset 0 2px 4px #ffffff,
+    inset 0 -3px 6px #c9def5;
+  transform:translateY(-2px);
+  transition:all .3s ease;
 }
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:
+    0 18px 30px rgba(7,86,165,.23),
+    inset 0 2px 5px #ffffff;
+}
+
 h3{
 color:#064b91;
 font-size:19px;
