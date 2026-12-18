@@ -384,7 +384,12 @@ document.addEventListener("input",function(e){
     }
   }
 });
+function getRemaining(b){
+  let price = Number(b.price) || 0;
+  let paid = Number(b.paid) || 0;
 
+  return Math.max(0, price - paid);
+}
 function page(p){
 document.getElementById("customer").classList.toggle("hidden",p!=="customer");
 document.getElementById("admin").classList.toggle("hidden",p!=="admin");
