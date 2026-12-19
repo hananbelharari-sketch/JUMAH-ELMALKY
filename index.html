@@ -7,6 +7,24 @@
 <title>JUMAH.ELMALKY</title>
 
 <style>
+.print-btn{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(145deg,#087cf0,#034baf);
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  box-shadow:0 5px 0 #023b83,0 8px 15px #0002;
+  cursor:pointer;
+}
+
+.print-btn:active{
+  transform:translateY(3px);
+  box-shadow:0 2px 0 #023b83;
+}
 *{box-sizing:border-box}
 
 body{
@@ -291,7 +309,12 @@ onchange="importBackup(event)"
 <h2>📊 إحصائيات التطبيق</h2>
 
 <div class="stats-grid">
-
+<button
+  type="button"
+  onclick="printMonthlyReport()"
+  class="print-btn">
+  🖨️ طباعة التقرير الشهري
+</button>
 <div class="stat">
 إجمالي المواعيد
 <b id="statsTotal">0</b>
@@ -559,7 +582,95 @@ function renderMonthlyReport(){
 
   document.getElementById("monthlyDebt").textContent=debt+" د.ل";
 }
+// طباعة التقرير الشهري
+function printMonthlyReport(){
 
+  const month = document.getElementById("reportMonth").value;
+
+  const w = window.open("", "_blank");
+
+  if(!w){
+    alert("اسمح بفتح النوافذ المنبثقة للطباعة");
+    return;
+  }
+
+  const report = `
+    <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <title>التقرير الشهري</title>
+
+      <style>
+        body{
+          font-family:Arial;
+          direction:rtl;
+          padding:25px;
+          text-align:center;
+        }
+
+        h2{
+          color:#075bb5;
+        }
+
+        .item{
+          border:1px solid #ccc;
+          border-radius:10px;
+          padding:15px;
+          margin:12px 0;
+          font-size:18px;
+        }
+
+        b{
+          display:block;
+          margin-top:8px;
+          font-size:22px;
+        }
+
+        @media print{
+          body{padding:10px;}
+        }
+      </style>
+    </head>
+
+    <body>
+
+      <h2>JUMAH.ELMALKY</h2>
+      <h3>التقرير الشهري</h3>
+      <p>الشهر: ${month}</p>
+
+      <div class="item">
+        عدد الحجوزات
+        <b>${document.getElementById("monthlyBookings").textContent}</b>
+      </div>
+
+      <div class="item">
+        قيمة الخدمات
+        <b>${document.getElementById("monthlyTotal").textContent}</b>
+      </div>
+
+      <div class="item">
+        المبالغ المدفوعة
+        <b>${document.getElementById("monthlyPaid").textContent}</b>
+      </div>
+
+      <div class="item">
+        الديون المتبقية
+        <b>${document.getElementById("monthlyDebt").textContent}</b>
+      </div>
+
+      <p>تم استخراج التقرير من نظام إدارة الحجوزات</p>
+
+    </body>
+    </html>
+  `;
+
+  w.document.open();
+  w.document.write(report);
+  w.document.close();
+
+  w.focus();
+  w.print();
+}
 // عرض المواعيد
 function render(){
 
