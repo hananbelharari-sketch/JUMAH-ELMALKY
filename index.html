@@ -283,31 +283,6 @@ onchange="importBackup(event)"
 </div>
 
 </section>
-<div class="card">
-<h2>📋 إدارة المواعيد</h2>
-<p>إجمالي المواعيد: <b id="total">0</b></p>
-<input id="searchBox" placeholder="🔍 البحث بالاسم أو الهاتف">
-
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-
-<button type="button" onclick="exportBackup()">
-📥 حفظ نسخة احتياطية
-</button>
-
-<button type="button" onclick="document.getElementById('backupFile').click()">
-📤 استرجاع نسخة
-</button>
-
-</div>
-
-<input
-type="file"
-id="backupFile"
-accept=".json,application/json"
-hidden
-onchange="importBackup(event)"
->
-</section>
 
 <!-- الإحصائيات -->
 <section id="stats" class="hidden">
