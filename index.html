@@ -244,13 +244,26 @@ nav button{padding:10px 5px;font-size:12px}
 <h2>📋 إدارة المواعيد</h2>
 <p>إجمالي المواعيد: <b id="total">0</b></p>
 <input id="searchBox" placeholder="🔍 البحث بالاسم أو الهاتف">
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+
+<button type="button" onclick="exportBackup()">
+📥 حفظ نسخة احتياطية
+</button>
+
+<button type="button" onclick="document.getElementById('backupFile').click()">
+📤 استرجاع نسخة
+</button>
+
 </div>
 
-<div class="card">
-<h3>قائمة الحجوزات</h3>
-<div id="list">لا توجد مواعيد حالياً.</div>
-</div>
-
+<input
+type="file"
+id="backupFile"
+accept=".json,application/json"
+hidden
+onchange="importBackup(event)"
+>
 </section>
 
 <!-- الإحصائيات -->
