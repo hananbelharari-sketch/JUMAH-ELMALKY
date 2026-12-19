@@ -662,7 +662,103 @@ list.appendChild(item);
 
 // البحث
 document.getElementById("searchBox").addEventListener("input",render);
+// تصدير نسخة احتياطية
+function exportBackup(){
 
+const data=JSON.stringify(bookings,null,2);
+
+const blob=new Blob(
+[data],
+{type:"application/json;charset=utf-8"}
+);
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+
+a.href=url;
+a.download="JUMAH_BACKUP_"+new Date()
+.toISOString().slice(0,10)+".json";
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+URL.revokeObjectURL(url);
+
+alert("تم إنشاء النسخة الاحتياطية بنجاح");
+}
+
+
+// استرجاع نسخة احتياطية
+function importBackup(event){
+
+const file=event.target.files[0];
+
+if(!file)return;
+
+const reader=new FileReader();
+
+reader.onload=function(){
+
+try{
+
+const data=JSON.parse(reader.result);
+
+if(!Array.isArray(data)){
+throw new Error("ملف غير صالح");
+}
+
+const restored=data.map(b=>{
+
+if(!b||typeof b!=="object"||Array.isArray(b)){
+throw new Error("بيانات غير صالحة");
+}
+
+return {
+...b,
+id:b.id||Date.now()+Math.random(),
+name:enDigits(b.name||""),
+phone:enDigits(b.phone||""),
+price:Number(b.price)||0,
+paid:Number(b.paid)||0,
+status:b.status||"بانتظار التأكيد"
+};
+
+});
+
+if(!confirm(
+"سيتم استبدال الحجوزات الحالية بالنسخة الاحتياطية. هل تريد المتابعة؟"
+)){
+return;
+}
+
+const oldBookings=bookings;
+
+bookings=restored;
+
+if(save()){
+alert("تم استرجاع الحجوزات بنجاح");
+}else{
+bookings=oldBookings;
+save();
+}
+
+}catch(error){
+
+alert("تعذر استرجاع الملف. تأكد أنه نسخة احتياطية صحيحة.");
+
+console.error(error);
+
+}
+
+};
+
+reader.readAsText(file);
+
+event.target.value="";
+
+}
 // تشغيل التطبيق
 render();
 renderStats();
