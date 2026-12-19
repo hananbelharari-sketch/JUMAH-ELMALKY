@@ -321,7 +321,41 @@ onchange="importBackup(event)"
 
 <h3 style="margin-top:20px">إجمالي المستحقات</h3>
 <p id="totalDebt">0 د.ل</p>
+<hr>
 
+<h2>📅 التقرير الشهري</h2>
+
+<label>اختر الشهر:</label>
+
+<input
+type="month"
+id="reportMonth"
+onchange="renderMonthlyReport()"
+>
+
+<div class="stats-grid">
+
+<div class="stat">
+عدد الحجوزات
+<b id="monthlyBookings">0</b>
+</div>
+
+<div class="stat">
+قيمة الخدمات
+<b id="monthlyTotal">0 د.ل</b>
+</div>
+
+<div class="stat">
+المبالغ المدفوعة
+<b id="monthlyPaid">0 د.ل</b>
+</div>
+
+<div class="stat">
+الديون المتبقية
+<b id="monthlyDebt">0 د.ل</b>
+</div>
+
+</div>
 </div>
 </section>
 
@@ -457,27 +491,73 @@ alert("تم حفظ طلب الحجز بنجاح");
 }
 });
 
+
 // تحديث الإحصائيات
 function renderStats(){
 
-document.getElementById("statsTotal").textContent=bookings.length;
+  document.getElementById("statsTotal").textContent=bookings.length;
 
-document.getElementById("statsConfirmed").textContent=
-bookings.filter(b=>b.status==="تم الحجز").length;
+  document.getElementById("statsConfirmed").textContent=
+    bookings.filter(b=>b.status==="تم الحجز").length;
 
-document.getElementById("statsPending").textContent=
-bookings.filter(b=>b.status==="بانتظار التأكيد").length;
+  document.getElementById("statsPending").textContent=
+    bookings.filter(b=>b.status==="بانتظار التأكيد").length;
 
-document.getElementById("statsRejected").textContent=
-bookings.filter(b=>b.status==="لم يتم الحجز").length;
+  document.getElementById("statsRejected").textContent=
+    bookings.filter(b=>b.status==="لم يتم الحجز").length;
 
-const debt=bookings.reduce((sum,b)=>sum+getRemaining(b),0);
+  const debt=bookings.reduce(
+    (sum,b)=>sum+getRemaining(b),0
+  );
 
-document.getElementById("statsDebt").textContent=debt;
+  document.getElementById("statsDebt").textContent=debt;
 
-document.getElementById("totalDebt").textContent=debt+" د.ل";
+  document.getElementById("totalDebt").textContent=debt+" د.ل";
 
-document.getElementById("total").textContent=bookings.length;
+  document.getElementById("total").textContent=bookings.length;
+
+  // تحديث التقرير الشهري
+  renderMonthlyReport();
+}
+
+
+// التقرير الشهري
+function renderMonthlyReport(){
+
+  const monthInput=document.getElementById("reportMonth");
+
+  if(!monthInput)return;
+
+  // اختيار الشهر الحالي تلقائياً
+  if(!monthInput.value){
+    monthInput.value=new Date().toISOString().slice(0,7);
+  }
+
+  const month=monthInput.value;
+
+  const monthly=bookings.filter(b=>
+    String(b.date||"").startsWith(month)
+  );
+
+  const total=monthly.reduce(
+    (s,b)=>s+(Number(b.price)||0),0
+  );
+
+  const paid=monthly.reduce(
+    (s,b)=>s+(Number(b.paid)||0),0
+  );
+
+  const debt=monthly.reduce(
+    (s,b)=>s+getRemaining(b),0
+  );
+
+  document.getElementById("monthlyBookings").textContent=monthly.length;
+
+  document.getElementById("monthlyTotal").textContent=total+" د.ل";
+
+  document.getElementById("monthlyPaid").textContent=paid+" د.ل";
+
+  document.getElementById("monthlyDebt").textContent=debt+" د.ل";
 }
 
 // عرض المواعيد
