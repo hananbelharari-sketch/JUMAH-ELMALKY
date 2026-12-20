@@ -871,6 +871,9 @@ list.appendChild(item);
 
 // البحث
 document.getElementById("searchBox").addEventListener("input",render);
+// تحديث التقرير عند تغيير الشهر
+document.getElementById("reportMonth")
+.addEventListener("change",renderMonthlyReport);
 // تصدير نسخة احتياطية
 function exportBackup(){
 
